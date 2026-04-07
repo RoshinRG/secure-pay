@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecurePay — Next-Gen Digital Payments</title>
+  <meta name="description" content="SecurePay: The next-generation digital payments platform built for speed, security, and reliability. Send money globally with zero friction.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            purple: { DEFAULT: '#6C63FF', light: '#9D96FF', dark: '#4A44C4' },
+            pink: '#FF6B6B',
+            teal: '#4ECDC4',
+            gold: '#FFD93D',
+            'bg-primary': '#050714',
+            'bg-secondary': '#080c24',
+            'bg-card': 'rgba(255,255,255,0.04)',
+          },
+          fontFamily: {
+            primary: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          backgroundImage: {
+            'grad-primary': 'linear-gradient(135deg, #6C63FF 0%, #FF6B6B 100%)',
+            'grad-blue': 'linear-gradient(135deg, #4ECDC4 0%, #6C63FF 100%)',
+          },
+          animation: {
+            'fade-in-down': 'fadeInDown 0.8s ease both',
+            'fade-in-right': 'fadeInRight 1s ease both',
+            'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+            'dot-pulse': 'dotPulse 1.5s ease-in-out infinite',
+            'card-float': 'cardFloat 6s ease-in-out infinite',
+            'orbit-spin': 'orbitSpin 10s linear infinite',
+            'notif-float': 'notifFloat 5s ease-in-out infinite',
+            'scroll-wheel': 'scrollWheel 1.8s ease-in-out infinite',
+            'slide-track': 'slideTrack 20s linear infinite',
+            'icon-float': 'iconFloat 4s ease-in-out infinite',
+            'shimmer': 'shimmer 4s ease-in-out infinite',
+            'ring-pulse': 'ringPulse 3s ease-in-out infinite',
+            'badge-ping': 'badgePing 1.5s ease-out infinite',
+            'spin-ring': 'spinRing 3s linear infinite',
+            'blob-pulse': 'blobPulse 8s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeInDown: {
+              from: { opacity: '0', transform: 'translateY(-30px)' },
+              to: { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+          boxShadow: {
+            'card': '0 40px 80px rgba(0,0,0,0.5)',
+            'purple-lg': '0 24px 64px rgba(108,99,255,0.15)',
+            'purple-xl': '0 40px 80px rgba(108,99,255,0.2)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS (animations, keyframes, complex layouts) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Three.js & GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+</head>
+<body class="bg-bg-primary text-white font-body overflow-x-hidden">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#brandGrad)"/>
+            <path d="M7 14C7 10.134 10.134 7 14 7C17.866 7 21 10.134 21 14" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="9" y="14" width="10" height="7" rx="2" fill="white"/>
+            <circle cx="14" cy="17.5" r="1.5" fill="url(#brandGrad)"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#6C63FF"/>
+                <stop offset="100%" stop-color="#FF6B6B"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">SecurePay</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#stats" class="nav-link">Trust</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="#pricing" class="nav-link">Pricing</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#" class="btn-ghost" id="loginBtn">Log In</a>
+        <a href="#" class="btn-primary" id="signupBtn">Get Started</a>
+      </div>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-particles" id="particles"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot-wrap">
+          <span class="badge-dot"></span>
+          <span class="badge-dot-ping"></span>
+        </div>
+        <span>Trusted by 2M+ users worldwide</span>
+      </div>
+      <h1 class="hero-title">
+        Payments That Feel Like<br>
+        <span class="gradient-text">Magic</span>
+      </h1>
+      <p class="hero-subtitle">
+        SecurePay combines military-grade encryption with lightning-fast transfers.
+        Send, receive, and grow — anywhere on Earth, in seconds.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary btn-large btn-glow" id="heroCtaBtn">
+          <span>Start for Free</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#features" class="btn-outline btn-large" id="learnMoreBtn">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 8C8 6.9 8.9 6 10 6C11.1 6 12 6.9 12 8C12 9.5 10 10.5 10 12M10 14.5V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>See How It Works</span>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L10 6H15L11 9.5L12.5 14.5L8 11.5L3.5 14.5L5 9.5L1 6H6L8 1Z" fill="#6C63FF"/></svg>
+          <span>PCI DSS Certified</span>
+        </div>
+        <div class="trust-separator">·</div>
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L14 4V8C14 11.31 11.39 14.4 8 15C4.61 14.4 2 11.31 2 8V4L8 1Z" fill="#6C63FF"/></svg>
+          <span>256-bit Encryption</span>
+        </div>
+        <div class="trust-separator">·</div>
+        <div class="trust-item">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#6C63FF" stroke-width="2"/><path d="M5 8L7 10L11 6" stroke="#6C63FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>RBI Regulated</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Card Visual -->
+    <div class="hero-visual" id="heroVisual">
+      <div class="card-scene" id="cardScene">
+        <div class="floating-card card-main" id="mainCard">
+          <div class="card-chip"></div>
+          <div class="card-waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+          </div>
+          <div class="card-number">•••• •••• •••• 4829</div>
+          <div class="card-info">
+            <div>
+              <div class="card-label">Card Holder</div>
+              <div class="card-value">Alex Johnson</div>
+            </div>
+            <div>
+              <div class="card-label">Expires</div>
+              <div class="card-value">12/28</div>
+            </div>
+          </div>
+          <div class="card-brand">
+            <div class="brand-circle c1"></div>
+            <div class="brand-circle c2"></div>
+          </div>
+        </div>
+
+        <!-- Floating Notifications -->
+        <div class="floating-notif notif-1" id="notif1">
+          <div class="notif-icon success">✓</div>
+          <div class="notif-text">
+            <div class="notif-title">Payment Sent</div>
+            <div class="notif-sub">$2,400 → Sarah M.</div>
+          </div>
+        </div>
+        <div class="floating-notif notif-2" id="notif2">
+          <div class="notif-icon blue">⚡</div>
+          <div class="notif-text">
+            <div class="notif-title">Instant Transfer</div>
+            <div class="notif-sub">0.3 second speed</div>
+          </div>
+        </div>
+        <div class="floating-notif notif-3" id="notif3">
+          <div class="notif-icon lock">🔒</div>
+          <div class="notif-text">
+            <div class="notif-title">Secured</div>
+            <div class="notif-sub">End-to-end encrypted</div>
+          </div>
+        </div>
+
+        <!-- Orbiting Rings -->
+        <div class="orbit-ring ring-1"></div>
+        <div class="orbit-ring ring-2"></div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ============ PARTNER LOGOS ============ -->
+  <section class="partners" id="partners">
+    <div class="container max-w-6xl mx-auto px-6">
+      <p class="partners-label">Trusted &amp; integrated with world-class platforms</p>
+      <div class="partners-track">
+        <div class="partners-slide">
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Stripe</text></svg></div>
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">PayPal</text></svg></div>
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Visa</text></svg></div>
+          <div class="partner-logo"><svg width="100" height="24" viewBox="0 0 100 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Mastercard</text></svg></div>
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Amazon</text></svg></div>
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Google</text></svg></div>
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Apple</text></svg></div>
+          <div class="partner-logo"><svg width="60" height="24" viewBox="0 0 60 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">UPI</text></svg></div>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="partners-slide" aria-hidden="true">
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Stripe</text></svg></div>
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">PayPal</text></svg></div>
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Visa</text></svg></div>
+          <div class="partner-logo"><svg width="100" height="24" viewBox="0 0 100 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Mastercard</text></svg></div>
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Amazon</text></svg></div>
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Google</text></svg></div>
+          <div class="partner-logo"><svg width="80" height="24" viewBox="0 0 80 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">Apple</text></svg></div>
+          <div class="partner-logo"><svg width="60" height="24" viewBox="0 0 60 24"><text y="18" font-family="Inter" font-weight="700" font-size="18" fill="rgba(255,255,255,0.5)">UPI</text></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features" id="features">
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="section-header">
+        <div class="section-tag">Why SecurePay</div>
+        <h2 class="section-title">Built for the way<br>the world <span class="gradient-text">pays today</span></h2>
+        <p class="section-subtitle">Every feature is designed to eliminate friction, maximize trust, and give you complete control over your money.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card feature-large" data-animate="fade-up">
+          <div class="feature-icon-wrap">
+            <div class="feature-icon-3d">🔐</div>
+          </div>
+          <h3>Zero-Knowledge Security</h3>
+          <p>Your keys, your money. We use end-to-end encryption and biometric authentication so even we can't access your funds.</p>
+          <div class="feature-visual">
+            <div class="security-rings">
+              <div class="sec-ring r1"></div>
+              <div class="sec-ring r2"></div>
+              <div class="sec-ring r3"></div>
+              <div class="sec-core">🔒</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card" data-animate="fade-up" data-delay="100">
+          <div class="feature-icon-wrap">
+            <span class="feature-emoji">⚡</span>
+          </div>
+          <h3>0.3s Transfers</h3>
+          <p>Instant payments using our proprietary network that settles in under 300 milliseconds — faster than a blink.</p>
+          <div class="speed-bar-wrap">
+            <div class="speed-bar"><div class="speed-fill" id="speedFill"></div></div>
+            <span class="speed-label">300ms avg</span>
+          </div>
+        </div>
+
+        <div class="feature-card" data-animate="fade-up" data-delay="200">
+          <div class="feature-icon-wrap">
+            <span class="feature-emoji">🌍</span>
+          </div>
+          <h3>180+ Countries</h3>
+          <p>Global coverage with local currency support. Send payments across borders with no hidden conversion fees.</p>
+          <div class="globe-mini" id="miniGlobe"></div>
+        </div>
+
+        <div class="feature-card" data-animate="fade-up" data-delay="300">
+          <div class="feature-icon-wrap">
+            <span class="feature-emoji">📊</span>
+          </div>
+          <h3>Smart Analytics</h3>
+          <p>Real-time spending insights, automated categorization, and AI-powered forecasting built right in.</p>
+        </div>
+
+        <div class="feature-card feature-wide" data-animate="fade-up" data-delay="400">
+          <div class="feature-content">
+            <div class="feature-icon-wrap">
+              <span class="feature-emoji">🤖</span>
+            </div>
+            <div>
+              <h3>AI Fraud Shield</h3>
+              <p>Our machine learning engine monitors 200+ risk signals in real time, blocking fraud before it happens with 99.97% accuracy.</p>
+            </div>
+          </div>
+          <div class="fraud-visualizer">
+            <div class="fraud-bar safe fb-mon"><span>Mon</span></div>
+            <div class="fraud-bar safe fb-tue"><span>Tue</span></div>
+            <div class="fraud-bar flagged fb-wed"><span>Wed</span></div>
+            <div class="fraud-bar safe fb-thu"><span>Thu</span></div>
+            <div class="fraud-bar safe fb-fri"><span>Fri</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="section-header">
+        <div class="section-tag">Simple Process</div>
+        <h2 class="section-title">Up and running<br>in <span class="gradient-text">3 easy steps</span></h2>
+      </div>
+
+      <div class="steps-container">
+        <div class="steps-line"></div>
+
+        <div class="step" data-step="1" data-animate="slide-right">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="14" r="7" stroke="url(#sg1)" stroke-width="2.5"/>
+                <path d="M6 36C6 29.37 12.27 24 20 24C27.73 24 34 29.37 34 36" stroke="url(#sg1)" stroke-width="2.5" stroke-linecap="round"/>
+                <defs><linearGradient id="sg1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3>Create Your Account</h3>
+            <p>Sign up in 60 seconds with just your email. No paperwork, no waiting — instant KYC verification powered by AI.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-mockup signup-mockup">
+              <div class="mockup-field"><span>Email</span><div class="mockup-input">alex@gmail.com</div></div>
+              <div class="mockup-field"><span>Password</span><div class="mockup-input">••••••••</div></div>
+              <div class="mockup-btn">Create Account →</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step step-reverse" data-step="2" data-animate="slide-left">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect x="6" y="10" width="28" height="20" rx="4" stroke="url(#sg2)" stroke-width="2.5"/>
+                <path d="M6 17H34" stroke="url(#sg2)" stroke-width="2.5"/>
+                <rect x="10" y="22" width="8" height="4" rx="1" fill="url(#sg2)"/>
+                <defs><linearGradient id="sg2" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3>Link Your Payment Methods</h3>
+            <p>Connect your bank account, debit/credit cards, or UPI. We support 50+ payment rails with bank-level security.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-mockup">
+              <div class="linked-card lc1">
+                <span class="lc-icon">🏦</span>
+                <span>HDFC Bank ••4829</span>
+                <span class="lc-status linked">✓</span>
+              </div>
+              <div class="linked-card lc2">
+                <span class="lc-icon">💳</span>
+                <span>Visa ••3910</span>
+                <span class="lc-status linked">✓</span>
+              </div>
+              <div class="linked-card lc3 adding">
+                <span class="lc-icon">+</span>
+                <span>Add new method</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" data-step="3" data-animate="slide-right">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M20 6L34 14V26C34 32.63 27.73 38 20 38C12.27 38 6 32.63 6 26V14L20 6Z" stroke="url(#sg3)" stroke-width="2.5"/>
+                <path d="M14 20L18 24L26 16" stroke="url(#sg3)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs><linearGradient id="sg3" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3>Pay, Send &amp; Earn Rewards</h3>
+            <p>Every transaction earns SecureCoins. Redeem for cashback, discounts, or exclusive perks with our partner brands.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-mockup reward-mockup">
+              <div class="reward-header">SecureCoins</div>
+              <div class="reward-amount">2,847 SC</div>
+              <div class="reward-bar-wrap">
+                <div class="reward-bar-fill reward-fill-68"></div>
+              </div>
+              <div class="reward-label">68% to next tier</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats" id="stats">
+    <canvas id="statsCanvas"></canvas>
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="section-header">
+        <div class="section-tag light">By The Numbers</div>
+        <h2 class="section-title light">Numbers that speak<br><span class="gradient-text">for themselves</span></h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card" data-animate="scale-in">
+          <div class="stat-number" data-target="2000000" data-suffix="M+">0</div>
+          <div class="stat-label">Active Users</div>
+          <div class="stat-desc">and growing fast</div>
+        </div>
+        <div class="stat-card" data-animate="scale-in" data-delay="100">
+          <div class="stat-number" data-target="99.97" data-suffix="%" data-decimal>0</div>
+          <div class="stat-label">Fraud Detection</div>
+          <div class="stat-desc">accuracy rate</div>
+        </div>
+        <div class="stat-card" data-animate="scale-in" data-delay="200">
+          <div class="stat-number" data-target="8500000000" data-prefix="$" data-suffix="B+">0</div>
+          <div class="stat-label">Processed</div>
+          <div class="stat-desc">in transactions</div>
+        </div>
+        <div class="stat-card" data-animate="scale-in" data-delay="300">
+          <div class="stat-number" data-target="180" data-suffix="+">0</div>
+          <div class="stat-label">Countries</div>
+          <div class="stat-desc">global coverage</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" id="testimonials">
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="section-header">
+        <div class="section-tag">Real Stories</div>
+        <h2 class="section-title">Loved by the people<br>who <span class="gradient-text">use it daily</span></h2>
+      </div>
+
+      <div class="testimonials-carousel">
+        <div class="testimonials-track" id="testimonialsTrack">
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"SecurePay completely transformed how I handle international payments for my business. The transfer speed is unmatched — I've never seen anything settle this fast."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av1">AK</div>
+              <div>
+                <div class="author-name">Arjun Kapoor</div>
+                <div class="author-role">Founder, TechBridge India</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"As a freelancer working with clients across 12 countries, SecurePay is my lifeline. Zero fees, instant payouts, and an interface that just makes sense."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av2">SM</div>
+              <div>
+                <div class="author-name">Sarah Mitchell</div>
+                <div class="author-role">UI/UX Consultant</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The AI fraud detection caught a suspicious transaction before I even noticed. That's the kind of intelligence I want protecting my money. Incredible product."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av3">RM</div>
+              <div>
+                <div class="author-name">Rahul Mehta</div>
+                <div class="author-role">E-commerce Entrepreneur</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"What sold me was the security. I've tried 5 payment apps — none gave me the confidence SecurePay does. My money feels genuinely safe here."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar av4">PL</div>
+              <div>
+                <div class="author-name">Priya Lakshmanan</div>
+                <div class="author-role">Financial Analyst</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" id="prevBtn" aria-label="Previous testimonial">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="carousel-dots" id="carouselDots">
+            <button type="button" class="dot active" aria-label="Testimonial 1"></button>
+            <button type="button" class="dot" aria-label="Testimonial 2"></button>
+            <button type="button" class="dot" aria-label="Testimonial 3"></button>
+            <button type="button" class="dot" aria-label="Testimonial 4"></button>
+          </div>
+          <button type="button" class="carousel-btn" id="nextBtn" aria-label="Next testimonial">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 4L14 10L8 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="pricing" id="pricing">
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="section-header">
+        <div class="section-tag">Pricing</div>
+        <h2 class="section-title">Transparent pricing,<br><span class="gradient-text">zero surprises</span></h2>
+        <p class="section-subtitle">Choose the plan that fits your needs. Upgrade or downgrade anytime.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card" data-animate="fade-up">
+          <div class="pricing-label">Starter</div>
+          <div class="pricing-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount">0</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <div class="pricing-desc">Perfect for personal use and getting started.</div>
+          <ul class="pricing-features">
+            <li><span class="pf-check">✓</span> 10 free transfers/month</li>
+            <li><span class="pf-check">✓</span> Domestic payments</li>
+            <li><span class="pf-check">✓</span> Basic fraud protection</li>
+            <li><span class="pf-check">✓</span> 24/7 chat support</li>
+            <li><span class="pf-cross">✗</span> International transfers</li>
+            <li><span class="pf-cross">✗</span> Analytics dashboard</li>
+          </ul>
+          <a href="#" class="btn-outline pricing-btn" id="starterBtn">Get Started Free</a>
+        </div>
+
+        <div class="pricing-card pricing-featured" data-animate="fade-up" data-delay="100">
+          <div class="pricing-popular">Most Popular</div>
+          <div class="pricing-label">Pro</div>
+          <div class="pricing-price">
+            <span class="price-currency">$</span>
+            <span class="price-amount">12</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <div class="pricing-desc">For power users, freelancers, and growing businesses.</div>
+          <ul class="pricing-features">
+            <li><span class="pf-check">✓</span> Unlimited transfers</li>
+            <li><span class="pf-check">✓</span> International payments</li>
+            <li><span class="pf-check">✓</span> AI Fraud Shield</li>
+            <li><span class="pf-check">✓</span> Smart Analytics</li>
+            <li><span class="pf-check">✓</span> SecureCoins rewards</li>
+            <li><span class="pf-check">✓</span> Priority 24/7 support</li>
+          </ul>
+          <a href="#" class="btn-primary pricing-btn" id="proBtn">Start Pro Trial</a>
+        </div>
+
+        <div class="pricing-card" data-animate="fade-up" data-delay="200">
+          <div class="pricing-label">Enterprise</div>
+          <div class="pricing-price">
+            <span class="price-currency"></span>
+            <span class="price-amount">Custom</span>
+          </div>
+          <div class="pricing-desc">High-volume businesses, APIs, and custom integrations.</div>
+          <ul class="pricing-features">
+            <li><span class="pf-check">✓</span> Everything in Pro</li>
+            <li><span class="pf-check">✓</span> Dedicated account manager</li>
+            <li><span class="pf-check">✓</span> Custom API limits</li>
+            <li><span class="pf-check">✓</span> SLA guarantees</li>
+            <li><span class="pf-check">✓</span> White-label options</li>
+            <li><span class="pf-check">✓</span> On-site training</li>
+          </ul>
+          <a href="#" class="btn-outline pricing-btn" id="enterpriseBtn">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section" id="cta">
+    <canvas id="ctaCanvas"></canvas>
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="cta-content">
+        <div class="cta-badge">🚀 Join 2 million+ users</div>
+        <h2>Ready to experience the<br><span class="gradient-text">future of payments?</span></h2>
+        <p>Start sending money in under 60 seconds. No hidden fees, no paperwork, just pure, fast, secure transactions.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn-primary btn-large btn-glow" id="ctaMainBtn">
+            <span>Create Free Account</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="cta-trust-row">
+            <span>No credit card required</span>
+            <span>·</span>
+            <span>Cancel anytime</span>
+            <span>·</span>
+            <span>Free forever plan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="footer">
+    <div class="container max-w-6xl mx-auto px-6">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-brand">
+            <div class="brand-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="8" fill="url(#footerGrad)"/>
+                <path d="M7 14C7 10.134 10.134 7 14 7C17.866 7 21 10.134 21 14" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="9" y="14" width="10" height="7" rx="2" fill="white"/>
+                <circle cx="14" cy="17.5" r="1.5" fill="url(#footerGrad)"/>
+                <defs>
+                  <linearGradient id="footerGrad" x1="0" y1="0" x2="28" y2="28">
+                    <stop offset="0%" stop-color="#6C63FF"/>
+                    <stop offset="100%" stop-color="#FF6B6B"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="brand-name">SecurePay</span>
+          </div>
+          <p class="footer-tagline">The next-generation payments platform.<br>Fast, secure, and built for everyone.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Twitter">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 3L8 9.5L2 15H4L9 10.5L14 15H16L10 8.5L16 3H14L9 7.5L4 3H2Z" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="7" width="3" height="9" fill="currentColor"/><circle cx="3.5" cy="4" r="1.5" fill="currentColor"/><path d="M8 7V16M8 10C8 8.34 9.34 7 11 7C12.66 7 14 8.34 14 10V16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="5" r="1" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="#">Features</a>
+            <a href="#">Security</a>
+            <a href="#">Pricing</a>
+            <a href="#">API Docs</a>
+            <a href="#">Changelog</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Press</a>
+            <a href="#">Partners</a>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Community</a>
+            <a href="#">Status</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookies</a>
+            <a href="#">Compliance</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SecurePay Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-certifications">
+          <span class="cert-badge">PCI DSS</span>
+          <span class="cert-badge">ISO 27001</span>
+          <span class="cert-badge">RBI Regulated</span>
+          <span class="cert-badge">SOC 2</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
